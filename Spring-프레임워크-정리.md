@@ -294,13 +294,15 @@ public Object applyBeanPostProcessorsBeforeInitialization
 protected void detectHandlers() throws BeansException {
 ...
 	String[] beanNames = (this.detectHandlersInAncestorContexts ?
-			BeanFactoryUtils.beanNamesForTypeIncludingAncestors(getApplicationContext(), Object.class) :
-			getApplicationContext().getBeanNamesForType(Object.class));
+	    BeanFactoryUtils.beanNamesForTypeIncludingAncestors
+            (getApplicationContext(), Object.class) :
+	    getApplicationContext().getBeanNamesForType(Object.class));
 
 	for (String beanName : beanNames) {
-		String[] urls = determineUrlsForHandler(beanName);  //해당 @Controller어노테이션이 붙은 클래스에서 RequestMapping을 찾아서 그 url을 찾아주고 url과 그에 따른 Handler를 등록해준다.
+		String[] urls = determineUrlsForHandler(beanName);  
+                //해당 @Controller어노테이션이 붙은 클래스에서 RequestMapping을 찾아서 
+                그 url을 찾아주고 url과 그에 따른 Handler를 등록해준다.
 		if (!ObjectUtils.isEmpty(urls)) {
-			// URL paths found: Let's consider it a handler.
 			registerHandler(urls, beanName);
 //이때 해당 컨트롤러 클래스 객체를 생성해주고 url과 매핑해준다. 
 //그리고 해당 리퀘스트 매핑을 메소드를 실행할 때, 이 객체를 이용한다.
