@@ -136,7 +136,7 @@ DefaultListableBeanFactory 에서는 등록된 빈들은 DefaultListableBeanFact
 private final Map<String, BeanDefinition> beanDefinitionMap 
         = new ConcurrentHashMap<String, BeanDefinition>();
 ```
-#### 5. obtainFreshBeanFactory()
+#### 6. obtainFreshBeanFactory()
 ```
 protected ConfigurableListableBeanFactory obtainFreshBeanFactory() {
 	refreshBeanFactory();//지금 컨텍스트의 beanFactory를 생성해주고 컴포넌트 스캔을 해줌.
@@ -177,7 +177,7 @@ loadBeanDefinitions -> ... -> doLoadBeanDefinitions -> ... -> registerBeanDefini
 documentReader.registerBeanDefinitions(doc, createReaderContext(resource)) -> parseBeanDefinitions -> delegate.parseCustomElement -> handler.parse -> ... -> parse에서 진행됨.
 다큐먼트 리더를 읽어오고 등등 이런 저런 설정들을 거쳐서 parse로 도달한다.
 ```
-#### 6. parse(Element element, ParserContext parserContext)
+#### 7. parse(Element element, ParserContext parserContext)
 ```
 public BeanDefinition parse(Element element, ParserContext parserContext) {
         ...
@@ -187,7 +187,7 @@ public BeanDefinition parse(Element element, ParserContext parserContext) {
 	...
 }	
 ```
-#### 7. protected Set<BeanDefinitionHolder> doScan(String... basePackages) {
+#### 8. protected Set<BeanDefinitionHolder> doScan(String... basePackages) {
 실질적으로 컴포넌트 스캔에서 가장 중요하다.
 ```
 ...
@@ -217,7 +217,7 @@ for (String basePackage : basePackages) {
 }
 return beanDefinitions;
 ```
-#### 8. Set<BeanDefinition> findCandidateComponents(String basePackage)
+#### 9. Set<BeanDefinition> findCandidateComponents(String basePackage)
 doScan함수에서 해당 패키지의 컴포넌트리소스들을 찾은 후, 이들의 리소스를 빈으로 바꾼후, 해당 빈의 적합성을 검사한다.
 ```
 ...
