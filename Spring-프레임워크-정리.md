@@ -209,7 +209,7 @@ for (String basePackage : basePackages) {
                         // 다른 어노테이션들 검사(@Lazy, @Role 등..)
 		}
 		if (checkCandidate(beanName, candidate)) {
-                // includeFilter, excludeFilter 검사로 빈 필터링
+                // 프레임워크 내부 빈 적합성 검사. 만약 해당 빈 name이 존재하지 않을 경우 무조건 true
 			BeanDefinitionHolder definitionHolder = 
                             new BeanDefinitionHolder(candidate, beanName);
 			definitionHolder = AnnotationConfigUtils.
