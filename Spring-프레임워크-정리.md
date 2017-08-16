@@ -123,9 +123,7 @@ wac.refresh();
 ```
 ...
 ConfigurableListableBeanFactory beanFactory = obtainFreshBeanFactory();   
-//beanFactory를 만들어주고, Context의 컴포넌트 스캔을 등록해줌.
-...
-invokeBeanFactoryPostProcessors(beanFactory);   //컴포넌트 스캔이 진행된다.
+//컴포넌트 스캔을 통해서 beanFactory를 만들어줌.
 ...
 
 ```
