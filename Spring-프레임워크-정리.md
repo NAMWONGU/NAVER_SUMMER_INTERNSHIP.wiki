@@ -183,7 +183,8 @@ public BeanDefinition parse(Element element, ParserContext parserContext) {
         ...
 	// Actually scan for bean definitions and register them.
 	ClassPathBeanDefinitionScanner scanner = configureScanner(parserContext, element);
-	Set<BeanDefinitionHolder> beanDefinitions = scanner.doScan(basePackages);//실질적으로 컴포넌트 스캔이 이루어진다.
+	Set<BeanDefinitionHolder> beanDefinitions = scanner.doScan(basePackages);
+        //실질적으로 컴포넌트 스캔이 이루어진다.
 	...
 }	
 ```
@@ -194,24 +195,29 @@ public BeanDefinition parse(Element element, ParserContext parserContext) {
 Set<BeanDefinitionHolder> beanDefinitions = new LinkedHashSet<BeanDefinitionHolder>();
 for (String basePackage : basePackages) {
 	Set<BeanDefinition> candidates = findCandidateComponents(basePackage);
-// 특정 패키지에 컴포넌트를 모두 읽어온후, 적절한 것을 찾아서 빈으로 불러온다.
-	for (BeanDefinition candidate : candidates) {// 리소스를 검사하기 각 리소스를 순회
+        // 특정 패키지에 컴포넌트를 모두 읽어온후, 적절한 것을 찾아서 빈으로 불러온다.
+	for (BeanDefinition candidate : candidates) {
+        // 리소스를 검사하기 각 리소스를 순회
 		...
 		if (candidate instanceof AbstractBeanDefinition) {
 			postProcessBeanDefinition((AbstractBeanDefinition) candidate, beanName);
-// 해당 빈의 Autowired가 있는지 검사
+                        // 해당 빈의 Autowired가 있는지 검사
 		}
 		if (candidate instanceof AnnotatedBeanDefinition) {
-			AnnotationConfigUtils.processCommonDefinitionAnnotations((AnnotatedBeanDefinition) candidate);
-// 다른 어노테이션들 검사(@Lazy, @Role 등..)
+			AnnotationConfigUtils.
+                            processCommonDefinitionAnnotations((AnnotatedBeanDefinition) candidate);
+                        // 다른 어노테이션들 검사(@Lazy, @Role 등..)
 		}
 		if (checkCandidate(beanName, candidate)) {
-// includeFilter, excludeFilter 검사로 빈 필터링
-			BeanDefinitionHolder definitionHolder = new BeanDefinitionHolder(candidate, beanName);
-			definitionHolder = AnnotationConfigUtils.applyScopedProxyMode(scopeMetadata, definitionHolder, this.registry);
-// 결국 최종적으로 스캔한 컴포넌트가 적합한 빈이면 빈으로 등록.
+                // includeFilter, excludeFilter 검사로 빈 필터링
+			BeanDefinitionHolder definitionHolder = 
+                            new BeanDefinitionHolder(candidate, beanName);
+			definitionHolder = AnnotationConfigUtils.
+                            applyScopedProxyMode(scopeMetadata, definitionHolder, this.registry);
+                        // 결국 최종적으로 스캔한 컴포넌트가 적합한 빈이면 빈으로 등록.
 			beanDefinitions.add(definitionHolder);
-			registerBeanDefinition(definitionHolder, this.registry);// bean registry에 등록
+			registerBeanDefinition(definitionHolder, this.registry);
+                        // bean registry에 등록
 		}
 	}						
 }
