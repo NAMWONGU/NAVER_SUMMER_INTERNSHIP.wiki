@@ -101,11 +101,13 @@ wac = createWebApplicationContext(rootContext); //실행
 ```
 ...
 ConfigurableWebApplicationContext wac =
-				(ConfigurableWebApplicationContext) BeanUtils.instantiateClass(contextClass);
-//contextClass는 XmlWebApplicationContext.class임. wac의 구체클래스는 XmlWebApplicationContext.
+		(ConfigurableWebApplicationContext) BeanUtils.instantiateClass(contextClass);
+//contextClass는 XmlWebApplicationContext.class임. 
+//wac의 구체클래스는 XmlWebApplicationContext.
 		wac.setParent(parent);
 		wac.setConfigLocation(getContextConfigLocation());  
-//web.xml에서 정의한 init-param에 나오는 /WEB-INF/spring/appServlet/servlet-context.xml 경로 여기서 XmlWebApplicationContext를 만든다. 
+//web.xml에서 정의한 init-param에 나오는 /WEB-INF/spring/appServlet/servlet-context.xml 경로 
+//여기서 XmlWebApplicationContext를 만든다. 
 configureAndRefreshWebApplicationContext(wac); //위에서 설정한 컨피그대로 컨텍스트를 만들어주고 컴포넌트 스캔도 진행함.
 ...
 ```
