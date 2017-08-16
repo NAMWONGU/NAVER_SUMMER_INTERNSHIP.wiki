@@ -279,11 +279,12 @@ void onRefresh(ApplicationContext context) {
 ```
 그리고 여기서 여러 과정을 거쳐서 
 ```
-public Object applyBeanPostProcessorsBeforeInitialization(Object existingBean, String beanName) {
+public Object applyBeanPostProcessorsBeforeInitialization
+                                                (Object existingBean, String beanName) {
         ...
         result = beanProcessor.postProcessBeforeInitialization(result, beanName);
-//여기서 org.springframework.web.servlet.mvc.annotation.DefaultAnnotationHandlerMapping이 실행된다.
-//컴포넌트 스캔을 진행할 때 기본적으로 해당 빈을 추가해준다. 
+//org.springframework.web.servlet.mvc.annotation.DefaultAnnotationHandlerMapping빈 실행
+//컴포넌트 스캔을 진행할 때 기본적으로 위의 빈을 추가해준다. 
 //그리고 이 빈을 실행해줄때, 컴포넌트스캔에서 등록된 @Controller가 실행이 된다.
         ...
 }
