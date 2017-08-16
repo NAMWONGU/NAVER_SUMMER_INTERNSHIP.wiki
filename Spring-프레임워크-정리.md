@@ -133,7 +133,8 @@ beanFactory는 DefaultListableBeanFactory 구체 클래스로 빈들을 등록/�
 또한 빈을 싱글톤으로 관리해주는 DefaultSingletonBeanRegistry클래스를 상속받음.<br>
 DefaultListableBeanFactory 에서는 등록된 빈들은 DefaultListableBeanFactory 클래스의 ConcurrentHashMap타입의 beanDefinitionMap에 저장.
 ```
-private final Map<String, BeanDefinition> beanDefinitionMap = new ConcurrentHashMap<String, BeanDefinition>();
+private final Map<String, BeanDefinition> beanDefinitionMap 
+        = new ConcurrentHashMap<String, BeanDefinition>();
 ```
 #### 5. obtainFreshBeanFactory()
 ```
@@ -155,13 +156,15 @@ AbstractRefreshableApplicationContext에서 오버라이딩된
 refreshBeanFactory()에서
 
 try {
-	DefaultListableBeanFactory beanFactory = createBeanFactory(); //빈팩토리 생성.
+	DefaultListableBeanFactory beanFactory = createBeanFactory(); 
+       //빈팩토리 생성.
 	
         ...
 
 	loadBeanDefinitions(beanFactory); //여기서 ComponantScan 이루어짐.
 	synchronized (this.beanFactoryMonitor) {
-		this.beanFactory = beanFactory;//현재 컨텍스트의 빈팩토리에 생성한 빈팩토리를 등록.
+		this.beanFactory = beanFactory;
+                //현재 컨텍스트의 빈팩토리에 생성한 빈팩토리를 등록.
 	}
 }		
 ------------------------------------------------------------------
@@ -171,8 +174,7 @@ try {
 
 이후 실질적으로 패키지를 스캔을 하는 과정은 다음과 같은 과정을 거쳐서 parse함수에서 진행됨.
 loadBeanDefinitions -> ... -> doLoadBeanDefinitions -> ... -> registerBeanDefinitions -> 
-documentReader.registerBeanDefinitions(doc, createReaderContext(resource)) -> parseBeanDefinitions ->
-delegate.parseCustomElement -> handler.parse -> ... -> parse에서 진행됨.
+documentReader.registerBeanDefinitions(doc, createReaderContext(resource)) -> parseBeanDefinitions -> delegate.parseCustomElement -> handler.parse -> ... -> parse에서 진행됨.
 다큐먼트 리더를 읽어오고 등등 이런 저런 설정들을 거쳐서 parse로 도달한다.
 ```
 #### 6. parse(Element element, ParserContext parserContext)
