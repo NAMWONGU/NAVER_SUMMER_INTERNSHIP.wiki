@@ -330,8 +330,10 @@ Servlet Container가 전달받은 리퀘스트를 Spring Container로 전달해�
 DispatcherServlet
 doGet : Tomcat에서 해당 Servlet페이지를 인식하여 해당 method를 호출해준다.
 -> processRequest : 로그라든지 스프링 컨테이너에 사용할 
-스레드에 현재 리퀘스트에 담긴 정보를 생성해주든지 필요한 각종 Data 생성
--> doService(request, response) : 현재 리퀘스트에 현재 스프링컨테이너에서 doDispatch를 하기 위해 필요한 Data 생성
+                     스레드에 현재 리퀘스트에 담긴 정보를 
+                      생성해주든지 필요한 각종 Data 생성
+-> doService(request, response) : 현재 리퀘스트에 현재 스프링컨테이너에서 
+                                  doDispatch를 하기 위해 필요한 Data 생성
 -> doDispatch(request, response) : 여기서 해당 리퀘스트를 실행함.
 ...
 mappedHandler = getHandler(processedRequest, false);
@@ -347,24 +349,26 @@ mv = ha.handle(processedRequest, response, mappedHandler.getHandler());
 이후 몇단계를 걸쳐서 좀전에 url에 따라서 매핑해놨던 핸들러 instance를 통해서
 메소드를 만들어낸다.
 ```
-protected ModelAndView invokeHandlerMethod(HttpServletRequest request, HttpServletResponse response, Object handler)
+protected ModelAndView invokeHandlerMethod
+(HttpServletRequest request, HttpServletResponse response, Object handler)
 			throws Exception {
 ...
 ServletHandlerMethodResolver methodResolver = getMethodResolver(handler);
-//전달해준 handler 객체를 통해서 해당 handler에 있는 @RequestMapping이 붙은 메소드들을 만들어 낼
-//Method 생성기를 가져온다.
+//전달해준 handler 객체를 통해서 해당 handler에 있는 @RequestMapping이 
+//붙은 메소드들을 만들어 낼 Method 생성기를 가져온다.
 Method handlerMethod = methodResolver.resolveHandlerMethod(request);
 //여기서 해당 request의 url을 가져와서 매핑된 Method를 만든다.
 ...
-Object result = methodInvoker.invokeHandlerMethod(handlerMethod, handler, webRequest, implicitModel);
-Method실행기를 통하여 해당 Method를 실행한다.
+Object result = methodInvoker.
+       invokeHandlerMethod(handlerMethod, handler, webRequest, implicitModel);
+//Method실행기를 통하여 해당 Method를 실행한다.
 ...
 }
 ```
 최종적으로 내가 @ReauestMapping어노테이션을 붙인 메소드가 실행된다.
 ```
 public final Object invokeHandlerMethod(Method handlerMethod, Object handler,
-			NativeWebRequest webRequest, ExtendedModelMap implicitModel) throws Exception {
+			NativeWebRequest webRequest, ExtendedModelMap implicitModel)
 ...
 handlerMethodToInvoke.invoke(handler, args)
 ...
