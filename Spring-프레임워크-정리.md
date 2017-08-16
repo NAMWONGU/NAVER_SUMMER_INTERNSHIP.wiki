@@ -4,6 +4,13 @@ https://kisukpark.wordpress.com/2013/08/29/spring-mvc-%EA%B8%B0%EB%B3%B8-%EA%B0%
 
 http://egloos.zum.com/springmvc/v/487497  //Spring FrameWork에 대한 전반적인 내용.
 
+http://addio3305.tistory.com/72   //Spring MVP 실제 개발과 관련한 자료.
+<br>
+<br>
+ComponantScan과 그것을 사용하는 이유 <br>
+http://hamait.tistory.com/322 <br>
+http://interwater.tistory.com/entry/Spring-Bean-%EA%B0%9D%EC%B2%B4-%EC%8A%A4%EC%BA%94
+
 ## 2. 서블릿 컨테이너에서 스프링 컨테이너로 넘어가서 init이 되는 구조.
 기존 리퀘스트를 받는 방법은 서블릿이 리퀘스트를 받는 방법과 동일하다. 그러나 스프링 Framework는 서블릿 컨테이너에서 스프링 컨테이너로 리퀘스트를 넘겨주면서부터, 즉 web.xml에서 부터 Spring 프레임워크로 분기된다.
 ### 1. web.xml
