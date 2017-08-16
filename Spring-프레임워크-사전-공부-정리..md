@@ -219,3 +219,7 @@ http://jang8584.tistory.com/72 //톰켓의 세부적인 구조.
 ### 6. 실제 Servelet 프로젝트 구조 및 간단한 실행
 
 http://androphil.tistory.com/entry/%EC%9D%B4%ED%81%B4%EB%A6%BD%EC%8A%A4-%ED%8C%81-Dynamic-Web-Project-%EC%83%9D%EC%84%B1-%ED%9B%84-servlet-%EC%8B%A4%ED%96%89-Hello-World-%EC%B0%8D%EA%B8%B0
+
+### 7. Java Beans에 대하여
+
+http://noritersand.tistory.com/164
