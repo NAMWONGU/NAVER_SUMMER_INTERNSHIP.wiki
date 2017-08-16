@@ -172,7 +172,8 @@ try {
 
 이후 실질적으로 패키지를 스캔을 하는 과정은 다음과 같은 과정을 거쳐서 parse함수에서 진행됨.
 loadBeanDefinitions -> ... -> doLoadBeanDefinitions -> ... -> registerBeanDefinitions -> 
-documentReader.registerBeanDefinitions(doc, createReaderContext(resource)) -> parseBeanDefinitions -> delegate.parseCustomElement -> handler.parse -> ... -> parse에서 진행됨.
+documentReader.registerBeanDefinitions(doc, createReaderContext(resource)) -> parseBeanDefinitions ->
+delegate.parseCustomElement -> handler.parse -> ... -> parse에서 진행됨.
 다큐먼트 리더를 읽어오고 등등 이런 저런 설정들을 거쳐서 parse로 도달한다.
 ```
 #### 7. parse(Element element, ParserContext parserContext)
