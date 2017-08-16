@@ -228,7 +228,8 @@ doScan함수에서 해당 패키지의 컴포넌트리소스들을 찾은 후, �
 ```
 ...
 Resource[] resources = this.resourcePatternResolver.getResources(packageSearchPath);
-//올바른 컴포넌트 리소스들을 가져온다. 이때 본 예제에서는 @Controller와 @Componant어노테이션이 붙은 HomeController와 TestAutoWired의 path를 가져오게 된다.
+//올바른 컴포넌트 리소스들을 가져온다. 이때 본 예제에서는 
+//@Controller와 @Componant가 붙은 HomeController와 TestAutoWired의 path를 가져오게 된다.
 ...
 for (Resource resource : resources) { //리소스들 순회
 ...
