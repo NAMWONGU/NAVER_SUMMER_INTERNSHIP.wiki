@@ -196,6 +196,10 @@ Dependency Injection은 컨테이너가 직접 객체들 사이에 의존관계�
 ▷ 생성자를 기반으로 하는 생성자 인젝션(Constructor Injection)으로 나뉜다.<br>
 <br>
 http://backback.tistory.com/161 참조
+<br><br>
+https://www.slideshare.net/hnki0104/ss-42101768 //아주 쉬운 의존성 주입에 관한 설명.
+<br>
+https://okky.kr/article/199704 //의존성주입을 사용하는 이유에 대한 각각 개발자들의 토론.
 
 ### 3. AOP(Aspect Oriented Programming)
 - 주 업무가 아닌 부가적인 업무가 강한 응집력을 가지고 있는 경우, 소스 관리 및 개발 업무 진행의 복잡해지고, 어려워짐.
